@@ -1,0 +1,33 @@
+{
+  "source": [
+    "LCA版_全部人口学完整用户数据.csv",
+    "论文版_核心功能使用者LCA分类数据_改名后.csv"
+  ],
+  "records": [
+    {
+      "feature": "风险评估",
+      "fullSamplePercent": 24.89,
+      "coreUsersPercent": 52.01
+    },
+    {
+      "feature": "健康记录",
+      "fullSamplePercent": 7.53,
+      "coreUsersPercent": 15.74
+    },
+    {
+      "feature": "预约服务",
+      "fullSamplePercent": 15.85,
+      "coreUsersPercent": 33.11
+    },
+    {
+      "feature": "医疗服务",
+      "fullSamplePercent": 15.95,
+      "coreUsersPercent": 33.32
+    },
+    {
+      "feature": "科普服务",
+      "fullSamplePercent": 2.9,
+      "coreUsersPercent": 6.06
+    }
+  ]
+}

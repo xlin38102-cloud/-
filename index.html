@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Health App User Persona Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Health App User Persona Explorer</p>
+        <h1>健康管理 APP 用户画像匹配演示工具</h1>
+        <p class="lead">
+          本工具基于潜在类别分析结果，用于展示不同核心功能使用组合与健康管理 APP 用户画像的相似程度。
+        </p>
+      </div>
+      <aside class="notice" aria-label="工具用途限制">
+        本工具仅用于基于研究结果的画像匹配演示，不用于个体诊断、临床决策或正式预测。
+      </aside>
+    </header>
+
+    <section class="panel intro-panel">
+      <h2>使用说明</h2>
+      <p>
+        勾选用户是否使用五大核心功能，点击“开始匹配”后，系统会将输入模式与四类潜在画像的条件概率进行欧氏距离比较，
+        并返回最接近的用户画像及对应服务策略。
+      </p>
+      <p class="report-link">
+        <a href="interactive_report/">查看健康管理 APP 用户画像交互式展示网页</a>
+      </p>
+    </section>
+
+    <section class="workspace">
+      <div class="panel input-panel">
+        <div class="section-title">
+          <span>Step 1</span>
+          <h2>选择核心功能使用情况</h2>
+        </div>
+        <form id="persona-form" class="feature-list">
+          <label class="feature-option">
+            <input type="checkbox" name="risk_assessment">
+            <span>风险评估</span>
+          </label>
+          <label class="feature-option">
+            <input type="checkbox" name="health_record">
+            <span>健康记录</span>
+          </label>
+          <label class="feature-option">
+            <input type="checkbox" name="appointment">
+            <span>预约服务</span>
+          </label>
+          <label class="feature-option">
+            <input type="checkbox" name="medical_service">
+            <span>医疗服务</span>
+          </label>
+          <label class="feature-option">
+            <input type="checkbox" name="health_education">
+            <span>科普服务</span>
+          </label>
+        </form>
+        <button id="match-button" class="primary-button" type="button">开始匹配</button>
+      </div>
+
+      <div class="panel result-panel">
+        <div class="section-title">
+          <span>Step 2</span>
+          <h2>匹配结果</h2>
+        </div>
+        <div id="empty-state" class="empty-state">
+          请选择功能使用情况后点击“开始匹配”。
+        </div>
+        <div id="result-content" class="result-content hidden">
+          <div class="result-main">
+            <span>最接近画像</span>
+            <strong id="result-class">-</strong>
+          </div>
+          <div class="score-strip">
+            <div>
+              <span>匹配相似度</span>
+              <strong id="result-score">-</strong>
+            </div>
+            <div>
+              <span>类别占比</span>
+              <strong id="result-proportion">-</strong>
+            </div>
+          </div>
+          <dl class="result-detail">
+            <div>
+              <dt>核心关键词</dt>
+              <dd id="result-keywords">-</dd>
+            </div>
+            <div>
+              <dt>类别特征描述</dt>
+              <dd id="result-description">-</dd>
+            </div>
+            <div>
+              <dt>对应服务策略</dt>
+              <dd id="result-strategy">-</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel chart-panel">
+      <div class="section-title">
+        <span>Step 3</span>
+        <h2>用户输入模式与潜在类别条件概率对比</h2>
+      </div>
+      <div id="comparison-chart" class="chart" role="img" aria-label="用户输入模式与各潜在类别条件概率对比图"></div>
+      <div id="similarity-ranking" class="ranking" aria-label="类别相似度排序"></div>
+    </section>
+
+    <section class="panel disclaimer">
+      <h2>用途限制</h2>
+      <p>
+        本工具仅用于基于研究结果的画像匹配演示，不用于个体诊断、临床决策或正式预测。
+        页面中的相似度分数来自简单欧氏距离换算，仅用于帮助理解 LCA 类别特征。
+      </p>
+    </section>
+  </main>
+
+  <div id="tooltip" class="tooltip" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>

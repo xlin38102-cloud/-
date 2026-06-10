@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>健康管理 APP 用户画像交互式展示</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <div>
+        <strong>健康管理 APP 用户画像</strong>
+        <span>潜在类别分析交互式展示</span>
+      </div>
+    </div>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#home">首页</a>
+      <a href="#sample">样本筛选</a>
+      <a href="#usage">功能使用</a>
+      <a href="#model">模型选择</a>
+      <a href="#profiles">用户画像</a>
+      <a href="#patterns">使用模式</a>
+      <a href="#compare">差异比较</a>
+      <a href="#strategy">运营建议</a>
+      <a href="#downloads">下载</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="section hero-section">
+      <div class="section-inner hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Public Health Analytics</p>
+          <h1>健康管理 APP 用户画像交互式展示</h1>
+          <p class="lead">
+            基于健康管理 APP 后台行为数据，采用潜在类别分析识别核心功能使用者的异质性画像，
+            并结合注册未使用人群形成面向精准运营与分层服务优化的研究展示。
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#profiles">查看用户画像</a>
+            <a class="button" href="#downloads">下载结果</a>
+          </div>
+        </div>
+        <div class="summary-panel" aria-label="核心发现">
+          <div class="summary-item">
+            <span>分析总体</span>
+            <strong id="metric-total">-</strong>
+            <em>人口学信息完整注册用户</em>
+          </div>
+          <div class="summary-item">
+            <span>核心功能使用者</span>
+            <strong id="metric-core">-</strong>
+            <em id="metric-core-pct">-</em>
+          </div>
+          <div class="summary-item">
+            <span>注册未使用者</span>
+            <strong id="metric-unused">-</strong>
+            <em id="metric-unused-pct">-</em>
+          </div>
+          <div class="summary-item highlight">
+            <span>推荐模型</span>
+            <strong>4 类</strong>
+            <em>BIC 最低</em>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section muted">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">Research Summary</p>
+          <h2>研究背景与目的</h2>
+        </div>
+        <div class="two-column">
+          <article class="text-block">
+            <h3>研究背景</h3>
+            <p>
+              健康管理 APP 积累了风险评估、健康记录、预约、医疗服务、科普阅读、登录和评价反馈等行为数据。
+              这些数据能够反映用户在数字健康服务中的实际参与路径，为公共卫生服务精细化运营提供依据。
+            </p>
+          </article>
+          <article class="text-block">
+            <h3>研究目的</h3>
+            <p>
+              本研究面向人口学信息完整的注册用户，先区分注册未使用者与核心功能使用者，
+              再在核心功能使用者中识别潜在类别，概括用户画像并提出分层服务策略。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sample" class="section">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">Sample Flow</p>
+          <h2>数据来源与样本筛选</h2>
+          <p>样本流程基于清洗后分析数据生成；原始数据路径由 R 脚本引用，当前网页不读取原始明细。</p>
+        </div>
+        <div id="sample-flow" class="flow-grid" aria-label="样本筛选流程"></div>
+        <div class="source-note" id="sample-note"></div>
+      </div>
+    </section>
+
+    <section id="usage" class="section muted">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">Core Function Usage</p>
+          <h2>核心功能使用情况</h2>
+          <p>展示五大核心功能在分析总体与核心功能使用者中的使用比例。</p>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">
+            <h3>五大核心功能使用率</h3>
+            <span>单位：%</span>
+          </div>
+          <div id="overall-usage-chart" class="chart" role="img" aria-label="核心功能使用率柱状图"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="model" class="section">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">Model Selection</p>
+          <h2>LCA 模型选择</h2>
+          <p id="model-note">模型选择指标来自论文版模型拟合结果表。</p>
+        </div>
+        <div class="model-layout">
+          <div class="chart-card">
+            <div class="chart-title">
+              <h3>AIC、BIC、aBIC</h3>
+              <span>数值越低越优</span>
+            </div>
+            <div id="fit-chart" class="chart" role="img" aria-label="模型拟合指标折线图"></div>
+          </div>
+          <div class="table-card">
+            <h3>模型指标表</h3>
+            <div class="table-wrap">
+              <table id="fit-table"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="profiles" class="section muted">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">Profiles</p>
+          <h2>用户画像总览</h2>
+          <p>总览包含注册未使用者以及四类核心功能使用者画像。</p>
+        </div>
+        <div id="profile-cards" class="profile-grid"></div>
+      </div>
+    </section>
+
+    <section id="patterns" class="section">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">Usage Pattern</p>
+          <h2>类别功能使用模式</h2>
+          <p>功能使用模式来自 LCA 类别条件概率表，并映射为论文版类别名称。</p>
+        </div>
+        <div class="pattern-layout">
+          <div class="chart-card">
+            <div class="chart-title">
+              <h3>条件概率热力图</h3>
+              <span>单位：%</span>
+            </div>
+            <div id="heatmap-chart" class="chart heatmap" role="img" aria-label="类别条件概率热力图"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">
+              <h3>类别雷达图</h3>
+              <select id="radar-select" aria-label="选择潜在类别"></select>
+            </div>
+            <div id="radar-chart" class="chart radar" role="img" aria-label="类别功能雷达图"></div>
+          </div>
+        </div>
+        <figure class="figure-preview">
+          <img src="data/figures/论文版_图1_LCA四类画像功能板块使用热力图.png" alt="论文版 LCA 四类画像功能板块使用热力图">
+          <figcaption>论文版已生成热力图</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="compare" class="section muted">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">Class Comparison</p>
+          <h2>类别差异比较</h2>
+          <p>比较不同画像在功能覆盖、登录活跃、平台粘性、科普阅读与评价反馈方面的差异。</p>
+        </div>
+        <div class="compare-grid">
+          <div class="chart-card">
+            <div class="chart-title">
+              <h3>登录、阅读与评价反馈</h3>
+              <span>单位：%</span>
+            </div>
+            <div id="behavior-rate-chart" class="chart" role="img" aria-label="类别行为率比较柱状图"></div>
+          </div>
+          <div class="table-card">
+            <h3>关键差异指标</h3>
+            <div class="table-wrap">
+              <table id="behavior-table"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="strategy" class="section">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">Precision Operation</p>
+          <h2>精准运营建议</h2>
+          <p>策略围绕各类用户已呈现的核心行为特征生成，不新增统计数值。</p>
+        </div>
+        <div id="strategy-list" class="strategy-grid"></div>
+      </div>
+    </section>
+
+    <section id="downloads" class="section muted">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">Downloads</p>
+          <h2>下载区</h2>
+          <p>主要图表、表格和脚本副本存放在网页目录的 data/downloads 中。</p>
+        </div>
+        <div id="download-list" class="download-grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">File Inventory</p>
+          <h2>项目文件识别结果</h2>
+        </div>
+        <div class="table-card">
+          <div class="table-wrap">
+            <table id="inventory-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="tooltip" class="tooltip" role="status"></div>
+  <footer class="footer">
+    <span>数据来源：当前项目文件夹中的 R 分析输出、论文版表格和已生成图表。</span>
+    <span>网页生成目录：interactive_report</span>
+  </footer>
+
+  <script src="data/report-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

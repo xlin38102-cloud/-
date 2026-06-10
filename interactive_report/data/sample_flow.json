@@ -1,0 +1,39 @@
+{
+  "source": "LCA版_全部人口学完整用户数据.csv",
+  "records": [
+    {
+      "step": "人口学信息完整注册用户",
+      "n": 100058,
+      "percent": 100.0,
+      "note": "清洗后分析总体"
+    },
+    {
+      "step": "注册未使用者",
+      "n": 52167,
+      "percent": 52.14,
+      "note": "五大核心功能均未使用"
+    },
+    {
+      "step": "核心功能使用者",
+      "n": 47891,
+      "percent": 47.86,
+      "note": "至少使用一项核心功能，进入LCA分析"
+    },
+    {
+      "step": "四类潜在画像",
+      "n": 47891,
+      "percent": 47.86,
+      "note": "在核心功能使用者中识别"
+    }
+  ],
+  "summary": {
+    "totalUsers": 100058,
+    "registeredUnused": 52167,
+    "coreUsers": 47891,
+    "loginUsers": 33325,
+    "feedbackUsers": 37004,
+    "coreUserPercent": 47.86,
+    "registeredUnusedPercent": 52.14
+  },
+  "rawDataNote": "原始数据由R脚本从 /Users/starry/Desktop/健康云数据/ 读取，当前网页仅使用本项目文件夹中的清洗后结果。"
+}
